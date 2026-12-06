@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Katelynn Alexander: AWS Cost Optimization, Legacy Modernization & Release Consulting",
-    "description": "Independent consultant specializing in AWS cost optimization, legacy system modernization, and zero-downtime release engineering (DevOps advisory). 10+ years building production systems at Nike, with a documented record of 60–70% infrastructure cost reduction.",
+    "description": "Independent consultant (remote, C2C) specializing in AWS cost optimization, legacy system modernization, and zero-downtime release engineering (DevOps advisory). 10+ years building production systems at Nike, with a documented record of 60–70% infrastructure cost reduction.",
     "ogDescription": "Independent consultant specializing in AWS cost optimization, legacy system modernization, and zero-downtime release engineering. 10+ years of experience, most recently at Nike.",
     "canonicalUrl": "https://katelynnalexander.com",
     "linkedinUrl": "https://www.linkedin.com/in/katelynn1/",
@@ -11,7 +11,7 @@
   "hero": {
     "name": "Katelynn Alexander",
     "role": "Independent Software Consultant: AWS Cost Optimization, Legacy Modernization & Zero-Downtime Releases",
-    "summary": "Ten years building backend systems that hold up at scale, including cutting one team's AWS spend by 70% without touching reliability. I now bring that same architecture and infrastructure work to teams as an independent consultant.",
+    "summary": "Ten years building backend systems that hold up at scale, including cutting one team's AWS spend by 70% without touching reliability. I now bring that same architecture and infrastructure work to teams as an independent consultant, available for fully remote C2C engagements. Experienced working async across time zones.",
     "primaryCta": { "label": "Start a project", "href": "#contact" },
     "secondaryCta": { "label": "View LinkedIn ↗", "hrefKey": "linkedinUrl" }
   },
@@ -102,9 +102,9 @@
     "label": "Skills",
     "title": "Languages & Technologies",
     "groups": [
-      { "name": "Languages", "tags": ["Java", "JavaScript", "Node.js", "Python", "SQL", "HTML", "CSS"] },
-      { "name": "AWS", "tags": ["Lambda", "DynamoDB", "CloudWatch", "S3", "SNS", "SQS", "EC2", "CloudFormation"] },
-      { "name": "Frameworks & Tools", "tags": ["Spring Boot", "Elasticsearch", "Jenkins", "Splunk", "SignalFx", "New Relic", "ServiceNow", "MySQL Workbench", "Omniture (Adobe Analytics)", "Git", "SVN", "Jira", "Confluence", "Lucid", "PagerDuty"] }
+      { "name": "Languages", "tags": ["Java", "JavaScript", "Node.js", "Python", "SQL"] },
+      { "name": "AWS", "tags": ["EC2", "Lambda", "Auto Scaling", "DynamoDB", "RDS", "S3", "EBS", "OpenSearch", "API Gateway", "SQS", "SNS", "EventBridge", "VPC", "Transit Gateway", "PrivateLink", "IAM", "KMS", "Secrets Manager", "CloudFormation", "CloudWatch"] },
+      { "name": "Frameworks & Tools", "tags": ["Spring Boot", "Elasticsearch", "Jenkins", "CI/CD", "Splunk", "SignalFx", "New Relic", "ServiceNow", "MySQL", "Git", "Jira", "Confluence", "Lucidchart", "PagerDuty", "GitHub Copilot", "Cursor"] }
     ]
   },
 

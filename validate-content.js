@@ -164,7 +164,7 @@ if (isObject(data.education)) {
 
 // --- contact ---
 if (isObject(data.contact)) {
-  ['label', 'title', 'text', 'formAction', 'accessKey', 'formSubject', 'formNote', 'successMessage', 'errorMessage']
+  ['label', 'title', 'text', 'formAction', 'accessKey', 'formSubject', 'successMessage', 'errorMessage']
     .forEach(k => requireString(data.contact, k, 'contact'));
   if (data.contact.accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
     warn('contact.accessKey is still the placeholder value, the contact form will not deliver messages until this is replaced');
