@@ -50,7 +50,14 @@ async function loadContent() {
 function renderHero(hero = {}, meta = {}) {
   setText('heroName', hero.name);
   setText('heroRole', hero.role);
+  setText('heroTagline', hero.tagline);
   setText('heroSummary', hero.summary);
+
+  const chips = document.getElementById('heroChips');
+  if (chips) {
+    chips.textContent = '';
+    (hero.chips || []).forEach(chip => chips.appendChild(createEl('span', { className: 'chip', text: chip })));
+  }
 
   const actions = document.getElementById('heroActions');
   if (!actions) return;
@@ -96,11 +103,16 @@ function buildFaqList(faqItems) {
   return wrap;
 }
 
+// A service renders as a short card (title, tagline, highlight, 3 bullets)
+// with the full copy tucked into a <details> expander. The full text stays in
+// the DOM, so crawlers and screen readers still see it.
 function buildServiceBlock(service) {
   const s = service || {};
   const block = createEl('div', { className: 'service-block fade-in', attrs: { id: s.id || '' } });
-  block.append(
-    createEl('h3', { className: 'service-title', text: s.title || '' }),
+
+  const details = createEl('details', { className: 'service-details' });
+  details.append(
+    createEl('summary', { text: 'Full details and FAQ' }),
     createEl('p', { className: 'service-summary', text: s.summary || '' }),
     createEl('div', { className: 'service-subhead', text: 'Who this is for' }),
     createEl('p', { className: 'service-who', text: s.whoFor || '' }),
@@ -111,7 +123,29 @@ function buildServiceBlock(service) {
     createEl('div', { className: 'service-subhead', text: 'FAQ' }),
     buildFaqList(s.faq)
   );
+
+  block.append(
+    createEl('h3', { className: 'service-title', text: s.title || '' }),
+    createEl('p', { className: 'service-tagline', text: s.tagline || '' })
+  );
+  if (s.highlight) block.appendChild(createEl('div', { className: 'service-highlight', text: s.highlight }));
+  block.append(buildList('service-bullets', s.bullets), details);
   return block;
+}
+
+function renderStats(stats = []) {
+  const wrap = document.getElementById('statsList');
+  if (!wrap) return;
+  wrap.textContent = '';
+  stats.forEach(stat => {
+    const s = stat || {};
+    const card = createEl('div', { className: 'stat fade-in' });
+    card.append(
+      createEl('div', { className: 'stat-value', text: s.value || '' }),
+      createEl('div', { className: 'stat-label', text: s.label || '' })
+    );
+    wrap.appendChild(card);
+  });
 }
 
 function renderServices(services = {}) {
@@ -138,7 +172,25 @@ function renderSkills(skills = {}) {
   (skills.groups || []).forEach(group => {
     const g = group || {};
     const tagList = createEl('div', { className: 'tag-list' });
-    (g.tags || []).forEach(tag => tagList.appendChild(createEl('span', { className: 'tag', text: tag })));
+    const tags = g.tags || [];
+    const visible = Number.isInteger(skills.visibleTags) ? skills.visibleTags : tags.length;
+    tags.forEach((tag, i) => {
+      const cls = i < visible ? 'tag' : 'tag tag-extra';
+      tagList.appendChild(createEl('span', { className: cls, text: tag }));
+    });
+    if (tags.length > visible) {
+      const toggle = createEl('button', {
+        className: 'tag-toggle',
+        text: `+${tags.length - visible} more`,
+        attrs: { type: 'button', 'aria-expanded': 'false' }
+      });
+      toggle.addEventListener('click', () => {
+        const open = tagList.classList.toggle('expanded');
+        toggle.textContent = open ? 'Show less' : `+${tags.length - visible} more`;
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+      tagList.appendChild(toggle);
+    }
 
     const card = createEl('div', { className: 'skill-card fade-in' });
     card.append(createEl('h3', { text: g.name || '' }), tagList);
@@ -342,6 +394,7 @@ async function init() {
   }
 
   renderSection('hero', () => renderHero(data.hero, data.meta));
+  renderSection('stats', () => renderStats(data.stats));
   renderSection('services', () => renderServices(data.services));
   renderSection('skills', () => renderSkills(data.skills));
   renderSection('education', () => renderEducation(data.education));

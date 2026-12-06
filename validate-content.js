@@ -84,7 +84,9 @@ if (isObject(data.meta)) {
 if (isObject(data.hero)) {
   requireString(data.hero, 'name', 'hero');
   requireString(data.hero, 'role', 'hero');
+  requireString(data.hero, 'tagline', 'hero');
   requireString(data.hero, 'summary', 'hero');
+  requireArray(data.hero, 'chips', 'hero');
   if (isObject(data.hero.primaryCta)) {
     requireString(data.hero.primaryCta, 'label', 'hero.primaryCta');
     requireString(data.hero.primaryCta, 'href', 'hero.primaryCta');
@@ -106,6 +108,15 @@ if (isObject(data.hero)) {
   fail('Top-level "hero" object is missing');
 }
 
+// --- stats ---
+requireArray(data, 'stats', 'content', 1);
+(data.stats || []).forEach((stat, i) => {
+  const ctx = `stats[${i}]`;
+  if (!isObject(stat)) { fail(`${ctx} must be an object`); return; }
+  requireString(stat, 'value', ctx);
+  requireString(stat, 'label', ctx);
+});
+
 // --- services ---
 if (isObject(data.services)) {
   requireString(data.services, 'label', 'services');
@@ -119,6 +130,8 @@ if (isObject(data.services)) {
     if (!isObject(item)) { fail(`${ctx} must be an object`); return; }
     requireString(item, 'id', ctx);
     requireString(item, 'title', ctx);
+    requireString(item, 'tagline', ctx);
+    requireArray(item, 'bullets', ctx, 1);
     requireString(item, 'summary', ctx);
     requireString(item, 'whoFor', ctx);
     requireArray(item, 'scope', ctx, 1);
@@ -145,6 +158,9 @@ if (isObject(data.skills)) {
   requireString(data.skills, 'label', 'skills');
   requireString(data.skills, 'title', 'skills');
   requireArray(data.skills, 'groups', 'skills', 1);
+  if (data.skills.visibleTags !== undefined && !Number.isInteger(data.skills.visibleTags)) {
+    fail('skills.visibleTags must be an integer');
+  }
   (data.skills.groups || []).forEach((group, i) => {
     const ctx = `skills.groups[${i}]`;
     if (!isObject(group)) { fail(`${ctx} must be an object`); return; }

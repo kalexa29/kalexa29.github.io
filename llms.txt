@@ -1,6 +1,6 @@
 # Katelynn Alexander
 
-> Independent consultant specializing in AWS cost optimization, legacy system modernization, and zero-downtime release engineering (DevOps advisory), with 10+ years building production systems at Nike.
+> Independent consultant specializing in AWS cost optimization and legacy system modernization, with 10+ years building production systems at Nike.
 
 Katelynn Alexander is an independent software consultant currently taking on new engagements. Fully remote, available C2C (corp-to-corp), experienced working async across time zones. She spent 10+ years as a software engineer and engineering manager at Nike, most recently leading engineering for critical financial integration systems, before going independent. Every engagement starts with an assessment and a plan; hands-on implementation is available as an optional add-on for teams that want it executed rather than handed off.
 
@@ -19,7 +19,7 @@ A: No. Remediation plans are designed for zero-downtime execution against live p
 
 ## Service: Legacy System Modernization
 
-Assesses legacy backend systems (outdated frameworks, brittle integration layers, deprecated authentication) and delivers a sequenced modernization roadmap without disrupting dependent systems. Covers replacing legacy integration layers, upgrading unsupported language/framework versions, and modernizing authentication/security patterns. Standard deliverable is the assessment and roadmap; hands-on execution is an optional add-on. Applies to any industry, not just finance. Proof points: multiple large-scale legacy integration replacements delivered with no production incidents, framework/language/authentication modernization delivered across systems processing global transaction volume, critical CVE remediation executed on production systems under compliance requirements.
+Assesses legacy backend systems (outdated frameworks, brittle integration layers, deprecated authentication) and delivers a sequenced modernization roadmap without disrupting dependent systems. Covers replacing legacy integration layers, upgrading unsupported language/framework versions, and modernizing authentication/security patterns. Uses AI-assisted development (GitHub Copilot, Cursor) to speed up onboarding to unfamiliar code and library migrations. Standard deliverable is the assessment and roadmap; hands-on execution is an optional add-on. Applies to any industry, not just finance. Proof points: multiple large-scale legacy integration replacements delivered with no production incidents, framework/language/authentication modernization delivered across systems processing global transaction volume, critical CVE remediation executed on production systems under compliance requirements, team adoption of GitHub Copilot and Cursor to accelerate legacy onboarding and library migrations.
 
 Q: How do you modernize a system without breaking production?
 A: Through an incremental, sequenced plan: parallel-running old and new systems where needed, validating against real production behavior before cutover, and always defining a rollback path first.
@@ -30,20 +30,7 @@ A: That's the typical starting condition. The assessment phase includes reverse-
 Q: Do you only work with financial systems?
 A: No. Deep experience in compliance-heavy financial systems, but the approach applies to any critical legacy system.
 
-## Service: Zero-Downtime Release Advisory
-
-Helps teams build toward zero-downtime releases: feature flags that decouple deploying from releasing, dark deployment pipelines validated against real production traffic, and resilient architecture patterns (circuit breakers, graceful degradation, rollback-by-default). Phased engagement starting with a readiness assessment, sequenced by lowest-effort/highest-impact first, not a full rebuild. Standard deliverable is the assessment and phased roadmap; hands-on implementation and cutover support are optional add-ons. Proof point: zero-incident production cutovers delivered across multiple markets and regions, including during peak-traffic periods.
-
-Q: Can this work for a team with brittle, tightly-coupled legacy architecture?
-A: Yes, that's the typical starting point, not an edge case.
-
-Q: Does this require a full architecture rebuild?
-A: No. The roadmap starts with the highest-impact, lowest-effort changes first.
-
-Q: What's the difference between this and general DevOps consulting?
-A: This is specifically about de-risking the moment of release (feature flags, dark deployments, rollback design), not general CI/CD or infrastructure management.
-
-Also open to fractional/advisory engagements outside these three named services.
+Also open to fractional/advisory engagements outside these two named services.
 
 ## Skills
 

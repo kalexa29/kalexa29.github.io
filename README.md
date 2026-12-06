@@ -7,7 +7,7 @@
 - `CNAME`, `robots.txt`, `sitemap.xml`, `llms.txt`: hosting/SEO/AI-crawler config.
 
 ## Keep in sync
-The three services live in three places: `content.json` (renders the page), `llms.txt` (AI-readable summary), and the `Service`/`FAQPage` JSON-LD in `index.html`'s `<head>` (static, for crawlers). Edit a service, update all three.
+Each service lives in three places: `content.json` (renders the page), `llms.txt` (AI-readable summary), and the `Service`/`FAQPage` JSON-LD in `index.html`'s `<head>` (static, for crawlers). Edit a service, update all three.
 
 ## Preview locally
 ```
