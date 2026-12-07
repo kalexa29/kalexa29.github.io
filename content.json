@@ -2,7 +2,7 @@
   "meta": {
     "title": "Katelynn Alexander: AWS Cost Optimization & Legacy Modernization Consulting",
     "description": "Independent consultant (remote, C2C) specializing in AWS cost optimization and legacy system modernization. 10+ years building production systems at Nike, with a documented record of 60–70% infrastructure cost reduction.",
-    "ogDescription": "Independent consultant specializing in AWS cost optimization and legacy system modernization. 10+ years of experience, most recently at Nike.",
+    "ogDescription": "Independent consultant specializing in AWS cost optimization and legacy system modernization. 10+ years of experience.",
     "canonicalUrl": "https://katelynnalexander.com",
     "linkedinUrl": "https://www.linkedin.com/in/katelynn1/",
     "linkedinDisplay": "linkedin.com/in/katelynn1"
@@ -10,9 +10,9 @@
 
   "hero": {
     "name": "Katelynn Alexander",
-    "role": "Independent Software Consultant",
-    "tagline": "I cut cloud costs and modernize legacy systems. Every change ships without downtime.",
-    "summary": "Ten years building backend systems that hold up at scale, most recently at Nike.",
+    "role": "Senior Remote Software Consultant",
+    "tagline": "I cut cloud costs and modernize legacy systems.",
+    "summary": "Ten years building backend systems that hold up at scale.",
     "chips": ["Remote", "C2C", "AWS", "Java"],
     "primaryCta": { "label": "Start a project", "href": "#contact" },
     "secondaryCta": { "label": "View LinkedIn ↗", "hrefKey": "linkedinUrl" }
@@ -53,12 +53,12 @@
         "proofPoints": [
           "60–70% reduction in AWS infrastructure spend identified and delivered on a production system",
           "$2,000+/month in recurring savings identified and implemented on a single service line",
-          "Remediation plans designed for zero-downtime execution against live systems"
+          "Remediation plans designed to minimize disruption to live systems"
         ],
         "faq": [
           { "q": "How much can I expect to save on my AWS bill?", "a": "It depends on how much drift has accumulated in your environment, but 30–70% reductions are common in systems that haven't had a dedicated cost review in over a year. Savings are quantified in the audit before any implementation decision is made." },
           { "q": "Do you implement the changes, or just deliver a report?", "a": "The standard engagement is the audit and remediation plan. Hands-on implementation is available as a separate, higher-cost add-on for teams that want the work done rather than handed off." },
-          { "q": "Will implementation require downtime?", "a": "No. Remediation plans are designed to be executed against live production systems without service interruption." },
+          { "q": "Will implementation require downtime?", "a": "Plans are designed to minimize disruption to live production systems, and the audit flags any step that carries downtime risk so you can schedule it accordingly." },
           { "q": "What kinds of systems do you work with?", "a": "Any team running production workloads on AWS. I have particular depth in systems with compliance or uptime constraints, but the audit approach applies broadly." }
         ]
       },
@@ -97,7 +97,7 @@
         ]
       }
     ],
-    "note": "Also open to fractional and advisory engagements. Reach out and we can scope it together."
+    "note": "Open to fractional and advisory engagements"
   },
 
   "skills": {
@@ -131,6 +131,6 @@
   },
 
   "footer": {
-    "text": "© 2026 Katelynn Alexander"
+    "text": "© 2026 Twentynine LLC"
   }
 }

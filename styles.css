@@ -53,13 +53,13 @@ header.nav {
   display: flex; align-items: center; justify-content: space-between;
 }
 .nav-name {
-  font-family: var(--font-head);
-  font-weight: 600;
-  font-size: 1.05rem;
-  color: var(--text);
+  color: var(--text-dim);
   text-decoration: none;
-  letter-spacing: 0.01em;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: color 0.2s;
 }
+.nav-name:hover { color: var(--purple-bright); }
 .nav-links { display: flex; gap: 28px; list-style: none; }
 .nav-links a {
   color: var(--text-dim);
@@ -111,8 +111,8 @@ section.hero::before {
 }
 .hero-stars {
   position: absolute;
-  right: -20px; top: 14%;
-  width: min(520px, 46vw);
+  right: 0; bottom: 4%;
+  width: min(460px, 42vw);
   height: auto;
   z-index: -1;
   pointer-events: none;
@@ -135,11 +135,12 @@ h1.hero-name {
   font-size: clamp(2.6rem, 6vw, 4.4rem);
   font-weight: 600;
   line-height: 1.05;
-  background: var(--gradient);
+  background: linear-gradient(135deg, #ddd6fe 0%, #a78bfa 55%, #8b5cf6 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  margin-bottom: 20px;
+  padding-bottom: 0.08em;
+  margin-bottom: 14px;
 }
 .hero-role {
   font-size: clamp(1.05rem, 2.2vw, 1.3rem);
@@ -261,7 +262,7 @@ h2.section-title {
   font-size: 1.05rem;
   margin-bottom: 48px;
 }
-.services-note { margin-top: 40px; }
+.services-note { margin-top: 40px; text-wrap: balance; }
 .services-intro { margin-bottom: 32px; }
 
 #servicesList {
