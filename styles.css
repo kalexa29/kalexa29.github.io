@@ -84,10 +84,44 @@ header.nav {
 
 /* Hero */
 section.hero {
+  position: relative;
   min-height: 92vh;
   display: flex; flex-direction: column; justify-content: center;
   padding-top: 90px;
 }
+/* Soft aurora behind the hero: same palette as the LinkedIn banner. The left
+   side stays calm so text stays readable. Pure CSS, no image to download. */
+section.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 480px 300px at 46% 14%, rgba(70,190,140,0.42), transparent 70%),
+    radial-gradient(ellipse 560px 340px at 70% 26%, rgba(124,58,237,0.62), transparent 70%),
+    radial-gradient(ellipse 520px 320px at 90% 40%, rgba(240,190,100,0.54), transparent 70%),
+    radial-gradient(ellipse 560px 340px at 96% 78%, rgba(232,128,160,0.54), transparent 70%),
+    radial-gradient(ellipse 620px 340px at 62% 86%, rgba(45,170,200,0.56), transparent 70%),
+    radial-gradient(ellipse 480px 280px at 8% 100%, rgba(79,70,229,0.40), transparent 70%);
+  filter: blur(26px);
+}
+.hero-stars {
+  position: absolute;
+  right: -20px; top: 14%;
+  width: min(520px, 46vw);
+  height: auto;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.8;
+}
+/* The gradient (#heroStarGrad) is applied inside the SVG itself. Here we only
+   soften the halos so nothing reads as stark white. */
+.hero-stars circle.halo { fill-opacity: 0.12; stroke: none; }
+@media (max-width: 720px) { .hero-stars { display: none; } }
 .eyebrow {
   color: var(--purple);
   font-size: 0.85rem;
@@ -164,6 +198,14 @@ h1.hero-name {
   color: transparent;
 }
 .stat-label { color: var(--text-dim); font-size: 0.88rem; margin-top: 6px; }
+.stat:nth-child(2) .stat-value { background-image: linear-gradient(135deg, #7dd3e0 0%, #3b82c4 100%); }
+.stat:nth-child(3) .stat-value { background-image: linear-gradient(135deg, #f4d58a 0%, #e8a45a 100%); }
+.stat:nth-child(4) .stat-value { background-image: linear-gradient(135deg, #f3a6bf 0%, #b86bd9 100%); }
+.stat:nth-child(2), .stat:nth-child(3), .stat:nth-child(4) { transition: border-color 0.2s; }
+.stat:nth-child(1):hover { border-color: rgba(167,139,250,0.6); }
+.stat:nth-child(2):hover { border-color: rgba(125,211,224,0.6); }
+.stat:nth-child(3):hover { border-color: rgba(244,213,138,0.6); }
+.stat:nth-child(4):hover { border-color: rgba(243,166,191,0.6); }
 .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
 
 .btn {

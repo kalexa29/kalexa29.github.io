@@ -1,0 +1,29 @@
+# macOS / Windows
+.DS_Store
+._*
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Node (validate-content.js has no dependencies, but just in case)
+node_modules/
+npm-debug.log*
+
+# Secrets and local config
+.env
+.env.*
+
+# Logs and temp files
+*.log
+*.tmp
+
+# Google Drive shortcuts (this folder lives in Drive)
+*.gdoc
+*.gsheet
+*.gslides
+
+# Working files that shouldn't be published (e.g. LinkedIn banners)
+linkedin/
